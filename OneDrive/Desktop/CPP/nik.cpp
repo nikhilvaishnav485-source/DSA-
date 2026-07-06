@@ -379,3 +379,330 @@ return 0;
     return 0;
  }
 /*
+nt largest_element(int arr[], int n){
+    int largest =arr[0];
+    for(int i=1;i<=n-1;i++){   
+     largest =arr[0];
+    if(largest<arr[i]){
+        largest = arr[i];
+    }
+    }
+    return largest;
+       
+}
+void sort(int arr[],int n){
+    for (int i=0;i<=n-2;i++){
+        int min=i;
+        for (int j=i+1;j<n;j++){
+            if (arr[j]<arr[min]){
+                min =j;
+            }
+        }
+        int temp=arr[min];
+        arr[min]=arr[i];
+        arr[i]=temp;
+        
+    }
+    largest_element(arr,n);
+}
+int main(){
+    int n;
+    cin>>n;
+    int arr[n];
+    for (int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+    sort(arr,n);
+    
+    cout<<largest_element(arr,n)<<"";
+
+        return 0;
+}
+        
+       // second largest
+       void second_largest(int arr[],int n){
+       int largest = arr[0];
+       int second_largest = INT_MIN;
+       for (int i=0;i<n;i++){
+        if(arr[i]>largest){
+          second_largest=largest;
+          largest=arr[i];
+
+        }
+else if(arr[i]>second_largest && arr[i]!= largest ) {
+      second_largest =arr[i];
+}  
+
+       }  
+    }
+
+void ssmallest(int arr[],int n){
+int smallest=arr[0];
+int ssmallest=INT_MAX;
+for(int i=0;i<n;i++){
+if(arr[i]<smallest){
+    smallest = ssmallest;
+    arr[i]= smallest;
+
+}
+
+    else if (arr[i]<ssmallest && arr[i]!= smallest){
+        ssmallest= arr[i];
+    }
+    
+}
+}
+
+int removeduplicate(vector<int>&arr,int n){
+      int i=0;
+      for(int j=1;j<n;j++){
+        if(arr[j]!=arr[i]){
+            arr[i+1]=arr[j];
+            i++;
+        }
+      }
+      return i+1;
+}  
+int main (){
+    vector<int>arr={1,2,2,3,3,3,4,4,5,5};
+    int n= arr.size();
+     int k = removeduplicate(arr,n);
+     for (int i=0;i<k;i++){
+        cout<<arr[i]<<" ";
+     }
+     cout<<"\nk"<<k; 
+     return 0;
+}
+     
+    int rd(vector<int> &arr,int n){
+      int  i=0;
+        for(int j=1;j<n;j++){
+            if(arr[j]!=arr[i]){
+              arr[i+1]=arr[j];
+              i++;
+            }
+        }
+        return i+1;
+    }
+    int main (){
+        vector<int>arr = {1,2,2,3,3,3,4,4,4,4,5,5};
+        int n = arr.size();
+        int k = rd(arr,n);
+        for (int i=0;i<k;i++){
+            cout<<arr[i]<<" ";
+        }
+        cout<<k;
+        return 0;
+    }
+        
+    
+   vector<int>r_a(vector<int> &arr,int n){
+    int temp = arr[0];
+    for (int i=1;i<n;i++){
+        arr[i-1]=arr[i];
+
+    }
+    arr[n-1]=temp;
+return arr;
+   }
+int main(){
+    vector<int>arr = {1,2,2,3,3,3,4,4,4,4,5,5};
+       r_a(arr,arr.size());
+       for(int x: arr){
+        cout<< x;
+       }
+return 0;
+   }
+
+void r_a(int arr[],int n,int d){
+    d=d%n;
+   int temp[d];
+    for (int i=0;i<d;i++){
+         temp[i]=arr[i];
+    }
+    for (int i=d;i<n;i++){
+        arr[i-d]= arr[i];
+    }
+    for (int i=n-d;i<n;i++){
+        arr[i]= temp[i-(n-d)];
+    }
+}
+
+
+int main (){
+    int n ;
+    cin>>n;
+    int arr[n];
+    for (int i=0 ;i<n;i++){
+        cin>>arr[i];
+    }
+      int d;
+        cin>>d;
+    r_a(arr ,n,d);
+    for (int i=0;i<n;i++){
+    cout<<arr[i]<<" ";
+    }
+    return 0;
+}
+
+void r_a(int arr[], int n, int d){
+    d=d%n;
+    int temp[d];
+    for (int i=0;i<d;i++){
+        temp[i]=arr[n-d+i];
+    }
+    for (int i=n-d-1;i>=0;i--){
+        arr[i+d]=arr[i];
+    }
+        for(int i = 0; i < d; i++) {
+       arr[i]=temp[i];
+        }
+}
+int main(){
+    int n;
+    cin>>n;
+    int arr[n];
+    for (int i=0 ;i<n;i++){
+        cin>>arr[i];
+    }
+      int d;
+        cin>>d;
+    r_a(arr ,n,d);
+    for (int i=0;i<n;i++){
+    cout<<arr[i]<<" ";
+    }
+    return 0;
+}
+
+int temp[];
+for (int i=0;i<n;i++){
+    if(arr[i]!=0){
+        temp.pushback(arr[i]);
+        }
+
+}
+for(int i=0;i<temp.size()){
+    arr[i]= temp[i];
+}
+for (int i=temp.size();i<n;i++){
+    arr[i]=0;
+    return;
+}
+    
+   //optimal solution
+   int j=-1;
+   for (int i=0;i<n;i++){
+    if(arr[i]=0){
+        j=i;
+        break;
+    }
+    if(j==-1) return a;
+   }
+   for (int i=j+1;i<n;i++){
+    if(arr[i]!=0){
+        swap(arr[i],arr[j])
+    }
+   }
+   return a ;
+   
+  // linear search 
+  vector<int> sortedarray (vector<int> a, vector<int> b){
+    int n1= a.size();
+    int n2=b.size();
+set<int> st;
+for(int i=0;i<n1;i++){
+    st.insert(a[i]);
+}  
+for (int i=0;i<n1;i++){
+    st.insert(b[i]);
+}
+vector<int> temp;
+for(auto it: st){
+    temp.push_back(it);
+}
+return temp;
+}
+int main() {
+
+    vector<int> a = {1,2,3,4,5,6};
+    vector<int> b = {2,4,6,5,1};
+
+    vector<int> ans = sortedArray(a, b);
+
+    for(int x : ans) {
+        cout << x << " ";
+    }
+
+    return 0;
+}
+    
+   vector<int>sorted_array(vector<int> a,vector<int> b){
+    set<int> st;
+     int  n1= a.size();
+       int n2= b.size();
+       for (int i=0;i<n1;i++){
+        st.insert(a[i]);
+       }
+       for (int i=0;i<n2;i++){
+        st.insert(b[i]);
+       }
+       vector<int> temp;
+       for(auto it : st){
+       temp.push_back(it);
+       }
+       return temp;
+   }
+    int main (){
+        vector<int> a={1,2,3,4,5,67,};
+        vector<int> b={1,10,11,12,};
+        vector<int> ans= sorted_array(a,b);
+for(int x: ans){
+        cout<<x<<"         ";}
+        return 0;
+    }
+        
+    vector<int>uarray( vector<int>a, vector<int>b){
+        int i=0,j=0;
+        int n1=a.size();
+        int n2=b.size();
+         vector<int>arr;
+         while(i<n1 && j<n2){
+            if(a[i]<=b[j]){
+                if(arr.size()==0 || arr.back()!=a[i]){
+                    arr.push_back(a[i]);
+                }
+                i++;
+            }
+            else{
+                if(arr.size()==0 || arr.back()!= b[j]){
+                    arr.push_back(b[j]);
+                }
+                j++;
+            }
+         }
+         while(i<n1){
+             if(arr.size()==0 || arr.back()!=a[i]){
+                    arr.push_back(a[i]);
+                }
+                i++;
+         }
+         while(j<n2){
+            if(arr.size()==0 || arr.back()!= b[j]){
+                    arr.push_back(b[j]);
+                }
+                j++;
+
+         }
+         return arr;
+    }
+
+      int main(){
+        vector<int>a={1,2,3,4,7,8,9,10};
+        vector<int>b={1,2,5,6,7,8,11,13};
+         vector<int> ans = uarray(a,b);
+        for(int x : ans){
+        cout<< x <<" ";
+        }
+        return 0;
+      }
+        */
